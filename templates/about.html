@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<!--About Us Start-->
+
+            <div class="row aboutus py-2">
+              <p class="text-center fs-3"> About <b class="text-mycolor1">Us</b> </p>
+              <div class="col-sm-10 mx-auto">
+                <div class="row">
+                  <div class="col-sm-6">
+                    <img class="img-thumbnail w-100 imgabout" src="{% static 'images/l.jpg' %}">
+                  </div>
+                 <div class="col-sm-6">
+                  <p class="p-3  aboutcontent"> Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                       Ex earum dolorem tempora tenetur dicta! Vitae corporis, amet repellat, animi tenetur
+                        eos maxime est beatae voluptatum delectus blanditiis error voluptate. Molestias!</p>
+                    <p class="px-3 aboutcontent">Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                       Perferendis, distinctio! Quia repellendus aliquid neque autem perferendis, numquam 
+                       quas quasi excepturi quisquam ratione doloribus. Temporibus minus vitae nemo adipisci
+                        alias eligendi?</p>
+                 </div>
+                </div>
+              </div>
+            </div>
+           <!--About Us end-->
+{% endblock %}

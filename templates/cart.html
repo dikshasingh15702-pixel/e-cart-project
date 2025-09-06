@@ -1,0 +1,66 @@
+
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+{% if not request.session.email %}
+<script>
+alert('you have to login first..'); location.href='/login/'
+</script>
+{% endif %}
+<div class="row py-2">
+    <div class="col-sm-12 text-center">
+    <div class="fs-3 text-center">Your<b class="text-mycolor1">Cart</b></div>
+<span><p><b>Discover top-quality products at the best prices. Shop your favorite brands with fast delivery and genuine offers...</b></p>
+</span>
+<hr class="w-25 mx-auto"/>
+ </div>
+ {% for r in cartdata %}
+  <div class="col-sm-11 mx-auto">
+    <div class="row py-2 ">
+        <div class="col-sm-12 mx-auto">
+            <div class="card mb-3 shadow-lg border border-0">
+  <div class="row g-0">
+    <div class="col-md-2">
+      <img src="../{{r.product_picture}}" class="img-fluid rounded-start cartimg" style="height:100%;" alt="...">
+    </div>
+    <div class="col-md-10">
+      <div class="card-body" style="padding-bottom: 5px;">
+        <table class="table table-striped" style="width: 100%;" cellpadding="10">
+            <tr>
+                <th>Name / information</th>
+                <th>Unit</th>
+                <th>Price</th>
+                <th>Discounted_Price</th>
+                <th>Quantity</th>
+                <th>Total Price</th>
+                <th>Added Date</th>
+                <th>Cancel</th>
+            </tr>
+            <tr>
+               <td><b>{{r.product_name | slice:50}}</b><br>
+                {{r.product_info | slice:100}}
+                </td>
+                <td>{{r.product_weight}}</td>
+                <td>{{r.product_price}}</td>
+                <td>{{r.discounted_price}}</td>
+                <td>{{r.product_quantity}}</td>
+                <td>{{r.total_price}}</td>
+                <td>{{r.added_date}}</td>
+                <td><a href="/cart/?cid={{r.id}}" class="btn bg-danger fs-5"><i class="fa-solid fa-trash"></i></a></td>
+            </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+        </div>
+    </div>
+  </div>
+  {% endfor %}
+  <P>
+  <a href="/orders/" style="width: 200px !important;" class="btn btn-success float-end d-block me-4">Order Now</a>
+  </P>
+</div>
+{% endblock%}

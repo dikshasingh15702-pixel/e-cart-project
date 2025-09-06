@@ -1,0 +1,363 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+  <link rel="stylesheet" href="{% static 'css/all.css' %}">
+  <script src="{% static 'js/bootstrap.bundle.js' %}" ></script>
+  <style>
+    .bg-mycolor1{
+      background-color:#54b226;
+    }
+    .bg-mycolor2{
+      background-color:#f8cb46;
+    }
+    .text-mycolor1{
+      color: #54b226;
+    }
+    .text-mycolor2{
+      color:#f8cb46;
+    }
+    .ic{
+      color:#54b226;
+      height: 28px;
+      width: 28px;
+      border: 2px solid #54b226;
+      text-align: center;
+      line-height: 28px;
+    }
+    .ic:hover{
+      transform:rotate(360deg);
+      transition: 1s;
+      background-color: #F50057;
+      color: white;
+    }
+    #menu{
+      background-color: transparent !important;
+    }
+    #menu ul li a{
+      color: white !important;
+    }
+    .slider{
+      min-height: 450px;
+      background:linear-gradient(45deg,rgba(0,0,0,.5),rgba(245,0,87,.5)),
+      url("{% static 'images/d.jpg' %}");
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment:fixed;
+    }
+    .aboutcontent{
+      font-size: 18px;
+    }
+    .im{
+      height: 150px;
+    }
+    .imgpic{
+      transition: 2s;
+      height: 200px;
+      width: 100%;
+    }
+    .imgpic:hover{
+      transform:scale(1.1);
+      transition: 2s;
+    }
+    .ufooter{
+      min-height: 250px;
+      background-color: black;
+    }
+    .bfooter{
+      height: 50px;
+      background-color: black;
+    }
+    .imgteam{
+     height: 300px;
+     
+
+    }
+    .imgabout{
+      height: 250px;
+    }
+    .catic{
+      height: 60px;
+      width: 60px;
+      font-size: 30px;
+     
+      border: 1px solid black;
+      border-radius: 7px;
+      line-height: 60px;
+      transition: 2s;
+    }
+    .catic:hover{
+      background-color: #F50057;
+      color: white;
+      transition: 2s;
+    }
+
+    .catimg{
+      height: 150px;
+    }
+    .pupularcat:hover{
+      transform:scale(1.1);
+      border: none;
+      transition: 2s;
+    }
+     .pupularcat{
+      border: 0px;
+      transition: 2s;
+     }
+     .txt{
+      height: 50px;
+      margin-bottom: 4%;
+      background: transparent !important;
+      border: none !important;
+      border-bottom: 2px solid white !important;
+      border-radius: 0px !important;
+     }
+     .ta{
+      height: 100px;
+      border-radius: 0px !important;
+      margin-bottom: 4%;
+      background: transparent !important;
+      border: none !important;
+      border-bottom: 2px solid white !important;
+     }
+     ::placeholder{
+      color:black !important;
+     }
+     .btn1{
+      height: 50px !important;
+      color: white !important;
+     }
+     .login{
+      background: rgba(0,0,0,.3);
+      backdrop-filter: blur(5px);
+     }
+     .profileimg{
+      height: 150px;
+      width: 150px;
+      background:#f3f3f3;
+      border: 13px double black;
+      border-radius: 50%;
+     }
+     .username{
+      margin-top:90px;
+     }
+     .Serviceic{
+      height: 45px;
+      width: 45px;
+      font-size: 30px;
+      line-height: 45px;
+      color:#54b226 ;
+      padding-left: 10px;
+
+     }
+     .cartimg{
+      height: 150px;
+     }
+     .bgcontact{
+      background-image: url("{% static 'images/l.jpg' %}");
+      background-repeat: no-repeat;
+      background-size: cover;
+     }
+     .header{
+      font-size: smaller;
+     }
+  </style>
+</head>
+<body>
+  <div class="container-fluid">
+<!-- start header section -->
+    <div class="row header">
+      <div class="col-sm-12 py-3">
+        <div class="row ">
+          <div class="col-sm-2">
+            <div class="fs-4"><b>Dev</b><b class="text-mycolor1"><i class="fa-solid fa-cart-shopping"></i>MART</b></div>
+          </div>
+          <div class="col-sm-2"><i class="fa-solid fa-envelope ic"></i>
+            <b>Mail Us</b></br>
+            <b>diksha15702@gmail.com</b>
+          </div>
+          <div class="col-sm-2">
+             <i class="fa-solid fa-phone ic"></i>
+            <b>Call Us</b> <br>
+          <b>+91-9335883739</b>
+          </div>
+          <div class="col-sm-2 pt-2">
+            <i class="fa-brands fa-square-facebook ic"></i>
+                            <i class="fa-brands fa-square-twitter ic"></i>
+                            <i class="fa-brands fa-square-youtube ic"></i>
+                            <i class="fa-brands fa-linkedin ic"></i>
+                            <i class="fa-brands fa-instagram ic"></i>
+            
+          </div>
+          <div class="col-sm-2">
+            <a href="/cart/" class="btn bg-mycolor1 text-light" style="position: relative;">
+              <span class="position-absolute top-0 start-100 translate-middle bg-mycolor2 badge ">
+                {% if request.session.cartitems %}
+                {{request.session.cartitems}}
+                {% else %}
+                3
+                {% endif %}              
+              </span>
+              <i class="fa-solid fa-cart-shopping"></i>
+              Cart 
+            </a>
+          </div>
+          <div class="col-sm-2 header">
+            {% if request.session.email %}
+            <img src="../{{request.session.userpic}}" 
+            class="img-thumbnail rounded-circle" 
+            style="height: 40px; width: 40px;"/>
+            <b>{{request.session.name}}</b>
+            <b>{{ request.session.email }}</b>
+            {% else %}
+              <img src="{% static 'images/dfault.jpg' %}"
+               class="img-thumbnail rounded-circle" 
+                style="height: 40px; width: 40px;"/> Unknown User
+            <b>guest@gmail.com</b>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+     
+    </div>
+<!-- end header section -->
+
+<!-- menu section start -->
+     <div class="row menu bg-mycolor1 sticky-top shadow-lg">
+      <div class="col-sm-10 mx-auto">
+        <nav class="navbar navbar-expand-lg bg-body-tertiary" id="menu">
+  <div class="container-fluid">
+   
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="/index/"><i class="fa-solid fa-house"></i> Home</a>
+        </li>
+
+        <!-- url jise call krte hai whi name likenge -->
+        <li class="nav-item">
+          <a class="nav-link" href="/product/"><i class="fa-solid fa-box"></i> Product</a>
+        </li>
+       
+         <li class="nav-item">
+          <a class="nav-link" href="/contact/"><i class="fa-solid fa-headset"></i> Help and Support</a>
+        </li>
+        
+         
+        <li class="nav-item">
+          <a class="nav-link" href="/gallery/"><i class="fa-solid fa-bars-progress"></i> Gallery</a>
+        </li>  
+         
+          
+          
+         
+          {% if request.session.email %}
+           <li class="nav-item">
+          <a class="nav-link" href="/cart/"><i class="fa-solid fa-bag-shopping"></i> Cart Items</a>
+        </li>
+           <li class="nav-item">
+          <a class="nav-link" href="/orders/"><i class="fa-solid fa-bag-shopping"></i> My orders</a>
+        </li>
+          <li class="nav-item">
+          <a class="nav-link" href="/profile/"><i class="fa-solid fa-user"></i> My Profile</a></li>
+          
+        <li class="nav-item">
+          <a class="nav-link" href="/logout/"> <i class="fa-solid fa-power-off"></i> Logout</a>
+        </li>
+        {% else %}
+        <li class="nav-item">
+          <a class="nav-link" href="/register/"><i class="fa-solid fa-user-plus"></i> Register</a>
+        </li>
+        
+ <li class="nav-item">
+          <a class="nav-link" href="/login/"> <i class="fa-solid fa-right-to-bracket"></i> Login</a>
+        </li>
+        {% endif %}     
+       
+       
+       
+      
+        <!-- jab project me need hoga tab use krenge dropdown ko -->
+        <!-- <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Dropdown
+          </a>
+        
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Action</a></li>
+            <li><a class="dropdown-item" href="#">Another action</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#">Something else here</a></li>
+          </ul>
+        </li> -->
+      </ul>
+     
+    </div>
+  </div>
+</nav>
+      </div>
+    </div>
+
+    <!-- menu ending section -->
+ <div class="row">
+  <div class="col-sm-12 ps-5" style="min-height: 500px;">
+ {% block content %}
+
+
+    {% endblock %}
+  </div>
+ </div>
+   
+
+ <div class="row ufooter">
+      <div class="col-sm-10 mx-auto">
+        <div class="row p-4">
+          <div class="col-sm-3 ps-3 text-light">
+            <h5>About Website...</h5>
+            <p style="font-size: 15px;">&bull; Welcome to Family Bazar – Your One-Stop Online Grocery Store!</p>
+            <p style="font-size: 15px;">&bull; Freshness at Your Doorstep – Shop Smart with Family Bazar!</p>
+            <p style="font-size: 15px;">&bull; Daily Essentials Delivered – Trusted by 1000+ Families</p>
+            
+          </div>
+          <div class="col-sm-3 text-light ps-5">
+            <p><i class="fa fa-shopping-basket"></i> Products</p>
+            <p><i class="fa fa-credit-card"></i> Payment Options</p>
+            <p><i class="fa fa-question-circle"></i> FAQs/Help Center</p>
+            <p><i class="fa fa-lock"></i> Privacy Policy</p>
+            <p>	<i class="fa fa-comment-dots"></i> Feedback</p>
+          </div>
+           <div class="col-sm-3 text-light ps-5">
+            <a href="/home/"><p><i class="fa-solid fa-home"></i> Home</p></a>
+            <a href="/aboutus/"><p><i class="fa fa-info-circle"></i> About Us</p></a>
+            <p><i class="fa fa-users"></i> Our Team</p>
+            <a href="/services/"><p><i class="fa fa-cogs"></i> Our Services</p></a>
+            <a href="/contact/"><p><i class="fa fa-envelope"></i> Contact Us</p></a>
+          </div>
+          <div class="col-sm-3 text-light">
+            <h5>Get in Touch</h5>
+            <p><i class="fa-solid fa-location-dot"></i>Ballia vill-Kaithi Kala 221712</p>
+            <p><i class="fa-solid fa-phone"></i> +91-9335883739</p>
+            <p><i class="fa-solid fa-phone"></i> +91-955414567</p>
+            <p><i class=" fa-brands fa-square-facebook"></i>
+            <i class=" fa-brands fa-instagram ps-3"></i>
+            <i class=" fa-brands fa-linkedin ps-3"></i>
+            <i class=" fa-brands fa-square-twitter ps-3"></i>
+            <i class=" fa-brands fa-whatsapp ps-3"></i></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row bfooter text-light text-center">
+      <span style="line-height: 50px;">Developed By Er.Diksha Singh &copy;<a href="https://www.techpile.in" target="_blank">Techpile Technology</a></span>
+    </div>
+
+  </div>
+</body>
+</html>

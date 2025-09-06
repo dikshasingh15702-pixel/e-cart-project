@@ -1,0 +1,1240 @@
+1. Python manage.py makemigrations
+2. python manage.py migrate
+
+
+
+how to create super user
+python manage.py cratesuperuser
+
+username : techpile
+email : abc@gmail.com
+password :123
+Re-Enter password :123
+Y/N
+
+<form method="post">
+<input type="text" name= "name"/>RAMAN 
+<input type="submit" value="GET VALUE"/>
+<input type="number" value="mob"/>930742427
+</form>
+=========
+x=request.POST.get("name")#RAMAN
+mobile=request.POST.get("mob")# 930742427
+
+CSRF stands for cross site request forgery
+=========
+How to transfer data from views to templates
+views.py
+--------
+def demo1(request):
+    x="RAM"
+    y=73456789
+    d={"name":x,"mobile":y}
+    return render (request,"index.html")
+
+index.html
+----------  
+{{ data print }}  
+{{ name }} #RAM
+{{mobile}}#73456789
+
+
+---------
+<script>
+    alert("Data saved Successfully")
+    window.location.href="http://www.techpile.in"
+<script/>
+data=tblgallery.objects.all()
+data=10row
+
+in python
+==========
+for r in data:
+    statement
+    statement
+============
+In Django
+{% for r in data %}
+<div>
+TECHPILE
+</div>
+
+
+{% endfor %}
+
+task
+====
+tblteam
+======
+name
+picture
+posts
+experience
+
+Product
+===========
+tbl_product
+-----
+title 
+discription 
+total_price 
+discount 
+weight 
+picture 
+posted_date
+
+
+
+File Upload 
+------------
+pillow
+pip install pillow
+==================== 
+python manage.py createsuperuser
+username : abc 
+email : abc@gmail.com 
+password : 123 
+re-enter password : 123 
+y 
+------------
+admin/ 
+====================
+
+select * from tablename
+tablename.objects.all() 
+select * from tablename order by columnname desc 
+select * from tblcategory
+
+
+register
+=======
+name
+email
+mobile no
+password
+full address
+pincode
+landmark
+profile picture
+button
+
+tblregister.objects.all()
+
+select * from tblregister order by id desc
+tblregister.objects.all().order_by("-id")
+
+select * from tblregister where
+email="abc@gmail.com"
+
+tblregister.objects.all().filter(email="abc@gmail.com",password=1).count()
+
+How to create session 
+------------------------
+request.session ["email"]="abc@gmail.com"
+request.session ["name"]="Diksha Singh"
+request.session ["userpic"]="abc.jpg"
+syntax
+------
+request.session["sessionName"]=value
+===================================
+
+How to get session on views.py
+--------------------------------
+syntax
+------
+x=request.session.get("sessionName")#abc@gmail.com
+a=request.session.get("email")#diksha singh
+a=request.session.get("userpic")#abc.jpg
+==========================================
+
+How to get session on template
+-----------------------------
+
+
+Base.html
+---------
+{% if request.session.email %}
+{{request.session.email}}# abc@gmail.com
+{% else %}
+Guest@gmail.com
+-------------------------------
+
+
+
+
+
+
+<div class="input-group"
+
+
+
+
+
+
+            <div class="row slider">
+            <div class="row-slider">
+              <div class="col-sm-10 mx-auto">
+                <div class="row">
+                  <div class="col-md-7">
+                    <div class="fs-1 text-center text-light text-uppercase mt-5">Welcome to TECH <b class="text-mycolor1">HUB
+                      <i class="fa-solid fa-graduation-cap"></i>
+                    </b></div>
+                    <div class="text-center text-light">Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                       Quam cumque quod minus? Deserunt soluta cumque quia omnis 
+                       nemo vitae numquam ratione magni. Corporis similique qui dicta libero,
+                        repellat commodi corrupti?</div>
+                        <a href="#" class="btn bg-mycolor1 text-light mx-auto d-block w-25 mt-5  rounded-pill">Register Now</a>
+                  </div>
+                  <div class="col-md-5 login  my-5 p-5">
+                    <span class="position-absolute top-0 start-50 bg-mycolor1 translate-middle py-2 px-3 fs-4 text-light rounded-pill border border-2 border-light">Contact Us</span>
+                    <form method="post">
+                      {% csrf_token %}
+                      <!--form control use krte h text ko responsive karne ke liye-->
+                      <input type="text" class="form-control txt " required placeholder="Name.." name="name"/>
+                      <input type="email" class="form-control txt" required placeholder="Email.." name="email"/>
+                      <input type="number" class="form-control txt" required placeholder="Mobile.." name="Mob"/>
+                      <textarea  class="form-control ta" required placeholder="Message" name="msg"></textarea>
+                      <input type="submit" value="Save" class="form-control bg-mycolor1 btn1"/>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+            </div>
+
+           <!--About Us Start-->
+
+            <div class="row aboutus">
+              <p class="text-center fs-3"> About <b class="text-mycolor1">Us</b> </p>
+              <div class="col-sm-10 mx-auto">
+                <div class="row">
+                  <div class="col-sm-6">
+                    <img class="img-thumbnail w-100 imgabout" src="{% static 'images/abc1.jpg' %}">
+                  </div>
+                 <div class="col-sm-6">
+                  <p class="p-3  aboutcontent"> Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                       Ex earum dolorem tempora tenetur dicta! Vitae corporis, amet repellat, animi tenetur
+                        eos maxime est beatae voluptatum delectus blanditiis error voluptate. Molestias!</p>
+                    <p class="px-3 aboutcontent">Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                       Perferendis, distinctio! Quia repellendus aliquid neque autem perferendis, numquam 
+                       quas quasi excepturi quisquam ratione doloribus. Temporibus minus vitae nemo adipisci
+                        alias eligendi?</p>
+                 </div>
+                </div>
+              </div>
+            </div>
+           <!--About Us end-->
+
+
+
+
+
+
+
+
+
+           base
+           {% load static %}
+<html>
+    <head>
+       <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}"/>
+       <link rel="stylesheet" href="{% static 'css/all.css' %}"/>
+        <style>
+            .bg-mycolor1{
+                background:#54b226;
+            }
+            .bg-mycolor2{
+                background: #f8cb46;
+            }
+            .text-mycolor1{
+                color:#54b226;
+            }
+            .text-mycolor2{
+                color: #f8cb46;
+            }
+            .ic{
+                color: #54b226;
+                height: 25px;
+                width: 25px;
+                text-align: center;
+                line-height: 25px;
+                border: 1px solid #f8cb46;
+                transition: .4s;
+
+            }
+            .ic:hover{
+              transform: .2s;
+              background: #f8cb46;
+              color: white;
+
+            }
+           #menu{
+            background: transparent !important;
+            margin: 0px;
+
+           }
+           #menu ul li a{ 
+            color: white;
+
+           }
+           .slider{
+            min-height: 450px;
+            background: linear-gradient(45deg, rgba(0,0,0,.6),rgba(245,0,87,.5)),url("{% static 'images/tech7.jpg' %}");
+            background-size: cover;
+            background-attachment: fixed;
+           }
+           .login{
+            background: rgba(0,0,0,.6);
+            backdrop-filter: blur(5px);
+           }
+           
+           .img{
+            min-height: 500px;
+            width: 100%;
+           }
+           .aboutcontent{
+            font-size: 18px;
+           }
+           .im{
+            height: 150px;
+    
+           }
+           .imgpic{
+            height: 180px;
+            transition: transform 1s ease;
+            width: 100%;
+           }
+           .imgpic:hover{
+            transform: scale(1.1);
+            transition: 2s;
+           }
+           .bfooter{
+            height: 50px;
+            background: black;
+           }
+           .ufooter{
+            min-height: 250px;
+            background: black;
+           }
+           .imgteam{
+            height: 300px;
+           }
+
+           .imgabout{
+            height:300px ;
+           }
+
+           .catic{
+            height: 60px;
+            width: 60px;
+            font-size: 30px;
+            background: white;
+            border: 1px solid black;
+            border-radius: 7px;
+            line-height: 60px;
+            transition: transform 1s ease;
+           }
+           .catic:hover{
+            background-color: #54b226;
+            color: white;
+            transition: 1s;
+           }
+          
+           .catimg{
+            height: 130px;
+           }
+           .popularcat{
+            border: 0px;
+            transition: 2s;
+           }
+           .popularcat:hover{
+            transform: scale(1.09);
+            transition: 2s;
+           }
+           .txt{
+            height: 50px;
+            margin-bottom: 4%;
+            background: transparent !important;
+            border: none !important;
+            border-bottom: 4px solid white !important;
+            border-radius: 0px !important;
+            color: white;
+           }
+           .ta{
+            height: 100px;
+            margin-bottom: 4%;
+            background: transparent !important;
+            border: none !important;
+            border-bottom: 4px solid white !important;
+            border-radius: 0px !important;
+            
+           }
+           ::placeholder{
+            color: white !important;;
+           }
+           .btn1{
+            height: 50px !important;
+            color: white !important;
+           }
+           .profileimg{
+            border-radius: 50%;
+            height: 150px;
+            width: 150px;
+            background: #f3f3f3;
+            border: 1px solid black;
+           }
+           .username{
+            margin-top: 85px;
+           }
+        </style>
+    </head>
+    <body>
+        <div class="container-fluid">
+            <!--start header-->
+            <div class="row header">
+                <div class="col-sm-1"></div>
+                <div class="col-sm-10 py-5 px-4">
+                    <div class="row">
+                        <div class="col-sm-3">
+                        <div class="fs-2">TECH<b class="text-mycolor1">HUB
+                           <i class="fa-solid fa-graduation-cap"></i>
+                        </b></div>
+                        </div>
+
+                        <div class="col-sm-3">
+                            <i class="fa-solid fa-envelope ic"></i>
+                            <b>Mail Us</b><br>
+                            diksha@gmail.com
+                        </div>
+                        <div class="col-sm-2">
+                            <i class="fa-solid fa-phone ic"></i>
+                            <b>Call Us</b><br>
+                            9988776655
+                        </div>
+                        <div class="col-sm-3 pt-3">
+                            <i class="fa-brands fa-square-facebook ic"></i>
+                            <i class="fa-brands fa-square-twitter ic"></i>
+                            <i class="fa-brands fa-square-youtube ic"></i>
+                            <i class="fa-brands fa-linkedin ic"></i>
+                            <i class="fa-brands fa-instagram ic"></i>
+                        </div>
+                        <div class="col-sm-2 p-2">
+                           
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-1"></div>
+            </div>
+            <!--end header-->
+            
+            <!--start menu-->
+            
+            
+          <div class="row menu bg-mycolor1">
+            <div class=""col-sm-8 mx-auto>
+                <nav class="navbar navbar-expand-lg bg-body-tertiary" id="menu">
+  <div class="container-fluid">
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse " id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active "  aria-current="page" href="/index/"> <i class="fa-solid fa-home" ></i> Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link " href="/product/">Product</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link " href="/category/">Category</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link " href="/register/">Register</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link " href="/contact/">Help and Support</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link " href="/orders/">My order</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link " href="/profile/">My Profile</a>
+        </li>
+      
+        <li class="nav-item">
+          <a class="nav-link " href="/gallery/">Gallery</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link " href="/login/">
+           <i class="fa-solid fa-right-to-bracket"></i>Login</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link " href="/logout/">
+           <i class="fa-solid fa-right-to-bracket"></i>Logout</a>
+        </li>
+      </ul>
+      
+    </div>
+  </div>
+</nav>
+            </div>
+          </div> 
+            
+            <!--end menu-->
+          {% block content %}
+          {% endblock %}
+            
+
+            <div class="row ufooter">
+              <div class="col-sm-10 mx-auto">
+                <div class="row p-4">
+                  <div class="col-sm-3 text-light ps-3">
+                    <h5>About Website</h5>
+                    <p style="font-size: 12px;">Lorem ipsum dolor sit amet consectetur adipisicing elit. 
+                      Reprehenderit eaque accusantium blanditiis saepe quia delectus 
+                      amet molestias veritatis quis perspiciatis. Magni qui repellendus 
+                      assumenda nulla quidem veniam nesciunt voluptatibus esse.</p>
+                  </div>
+                  <div class="col-sm-3 text-light ps-5">
+                    <p><i class="fa-solid fa-arrow-right"></i> Home</p>
+                    <p><i class="fa-solid fa-arrow-right"></i> About Us</p>
+                    <p><i class="fa-solid fa-arrow-right"></i> Our Team</p>
+                    <p><i class="fa-solid fa-arrow-right"></i> Contact Us</p>
+                    <p><i class="fa-solid fa-arrow-right"></i> Our Services</p>
+                  </div>
+
+                  <div class="col-sm-3 text-light ps-5">
+                    <p><i class="fa-solid fa-arrow-right"></i> Home</p>
+                    <p><i class="fa-solid fa-arrow-right"></i> About Us</p>
+                    <p><i class="fa-solid fa-arrow-right"></i> Our Team</p>
+                    <p><i class="fa-solid fa-arrow-right"></i> Contact Us</p>
+                    <p><i class="fa-solid fa-arrow-right"></i> Our Services</p>
+                  </div>
+                  <div class="col-sm-3 text-light">
+                    <h5>Get in touch </h5>
+                    <p><i class="fa-solid fa-location-dot"></i> Sec. 5 Vikash Nagar, Tedhi puliya, Ring road, Lucknow 226022 </p>
+                    <p><i class="fa-solid fa-phone"></i> +91-7007237585</p>
+                    <p><i class="fa-solid fa-phone"></i> +91-7007237585</p>
+                    <p>
+                            <i class="fa-brands fa-square-facebook ic"></i>
+                            <i class="fa-brands fa-square-twitter ic"></i>
+                            <i class="fa-brands fa-square-youtube ic"></i>
+                            <i class="fa-brands fa-linkedin ic"></i>
+                            <i class="fa-brands fa-instagram ic"></i>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+            <div class="row bfooter text-light text-center">
+              <span style="line-height: 50px;">Developed by Diksha Singh &copy; <a href="https://www.techpile.in" target="_blank"> Techpile Technology </a></span>
+            </div>
+        </div>
+       
+        <script src="{% static 'js/bootstrap.bundle.js' %}">
+        </script>
+    </body>
+</html>
+
+
+dashboard
+
+{% load static %}
+<html>
+    <head>
+       <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}"/>
+       <link rel="stylesheet" href="{% static 'css/all.css' %}"/>
+        <style>
+            .bg-mycolor1{
+                background:#54b226;
+            }
+            .bg-mycolor2{
+                background: #f8cb46;
+            }
+            .text-mycolor1{
+                color:#54b226;
+            }
+            .text-mycolor2{
+                color: #f8cb46;
+            }
+            .ic{
+                color: #54b226;
+                height: 25px;
+                width: 25px;
+                text-align: center;
+                line-height: 25px;
+                border: 1px solid #f8cb46;
+                transition: .4s;
+
+            }
+            .ic:hover{
+              transform: .2s;
+              background: #f8cb46;
+              color: white;
+
+            }
+           #menu{
+            background: transparent !important;
+            margin: 0px;
+
+           }
+           #menu ul li a{ 
+            color: white;
+
+           }
+           .slider{
+            min-height: 450px;
+            background: linear-gradient(45deg, rgba(0,0,0,.6),rgba(245,0,87,.5)),url("{% static 'images/tech7.jpg' %}");
+            background-size: cover;
+            background-attachment: fixed;
+           }
+           .login{
+            background: rgba(0,0,0,.6);
+            backdrop-filter: blur(5px);
+           }
+           
+           .img{
+            min-height: 500px;
+            width: 100%;
+           }
+           .aboutcontent{
+            font-size: 18px;
+           }
+           .im{
+            height: 150px;
+    
+           }
+           .imgpic{
+            height: 180px;
+            transition: transform 1s ease;
+            width: 100%;
+           }
+           .imgpic:hover{
+            transform: scale(1.1);
+            transition: 2s;
+           }
+           .bfooter{
+            height: 50px;
+            background: black;
+           }
+           .ufooter{
+            min-height: 250px;
+            background: black;
+           }
+           .imgteam{
+            height: 300px;
+           }
+
+           .imgabout{
+            height:300px ;
+           }
+
+           .catic{
+            height: 60px;
+            width: 60px;
+            font-size: 30px;
+            background: white;
+            border: 1px solid black;
+            border-radius: 7px;
+            line-height: 60px;
+            transition: transform 1s ease;
+           }
+           .catic:hover{
+            background-color: #54b226;
+            color: white;
+            transition: 1s;
+           }
+          
+           .catimg{
+            height: 130px;
+           }
+           .popularcat{
+            border: 0px;
+            transition: 2s;
+           }
+           .popularcat:hover{
+            transform: scale(1.09);
+            transition: 2s;
+           }
+           .txt{
+            height: 50px;
+            margin-bottom: 4%;
+            background: transparent !important;
+            border: none !important;
+            border-bottom: 4px solid white !important;
+            border-radius: 0px !important;
+            color: white;
+           }
+           .ta{
+            height: 100px;
+            margin-bottom: 4%;
+            background: transparent !important;
+            border: none !important;
+            border-bottom: 4px solid white !important;
+            border-radius: 0px !important;
+            
+           }
+           ::placeholder{
+            color: white !important;;
+           }
+           .btn1{
+            height: 50px !important;
+            color: white !important;
+           }
+           #verticalmenu ul li{
+            list-style-type: none;
+            padding-left: 10px;
+            margin-bottom: 10px;
+           }
+           #verticalmenu ul li a{
+            text-decoration: none;
+            color:white;
+            font-size: 20px;
+            
+           }
+           .dashboardic{
+            height: 50px;
+            width: 50px;
+            border-radius: 7px;
+            font-size: 25px;
+            line-height: 40px;
+            padding: 5px;
+           }
+           .dashdiv{
+            margin-top: 35px;
+            margin-bottom: 15px;
+           }
+           #dashboard a{
+            text-decoration: none;
+           }
+           .dashboardcard:hover{
+            transform: scale(1.1);
+            transition: 2s;
+           }
+           .dashboardcard{
+            transition: 2s;
+           }
+        </style>
+    </head>
+    <body>
+        <div class="container-fluid">
+            <!--start header-->
+            <div class="row header">
+                <div class="col-sm-3"></div>
+                <div class="col-sm-10 py-5 px-4">
+                    <div class="row">
+                        <div class="col-sm-3">
+                        <div class="fs-2">TECH<b class="text-mycolor1">HUB
+                           <i class="fa-solid fa-graduation-cap"></i>
+                        </b></div>
+                        </div>
+
+                        <div class="col-sm-2">
+                          {% if request.session.email %}
+                            <i class="fa-solid fa-envelope ic"></i>
+                            <b>{{ request.session.name }}</b><br>
+                            {{ request.session.name }}
+                            {% else %}
+                        </div>
+                        <div class="col-sm-2">
+                            <i class="fa-solid fa-phone ic"></i>
+                            <b>Call Us</b><br>
+                            9988776655
+                        </div>
+                        <div class="col-sm-2 pt-3">
+                            <i class="fa-brands fa-square-facebook ic"></i>
+                            
+                            <i class="fa-brands fa-square-youtube ic"></i>
+                  
+                            <i class="fa-brands fa-instagram ic"></i>
+                        </div>
+                        <div class="col-sm-3">
+                         {% if request.session.email %}
+                          <img src="../{{request.session.userpic}}" class="img-thumbnail rounded-circle"
+                           style="height: 40px; width: 40px;">
+                          {{request.session.email}}
+                          {% else %}
+                           <img src="{% static 'images/dfault.jpg' %}" class="img-thumbnail rounded-circle" 
+                           style="height: 40px; width: 40px;">
+                          <b>unknown user</b>
+                          {% endif %}
+                         
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-1"></div>
+            </div>
+            <!--end header-->
+            <!--start menu-->
+            <!--
+          <div class="row menu bg-mycolor1">
+            <div class=""col-sm-8 mx-auto>
+                <nav class="navbar navbar-expand-lg bg-body-tertiary" id="menu">
+  <div class="container-fluid">
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse " id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active "  aria-current="page" href="/index/">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link " href="/product/">Product</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link " href="/category/">Category</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link " href="/registation/">Register</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link " href="/contact/">Help and Support</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link " href="/orders/">My order</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link " href="/profile/">My Profile</a>
+        </li><li class="nav-item">
+        <li class="nav-item">
+          <a class="nav-link " href="/gallery/">Gallery</a>
+        </li><li class="nav-item">
+          <a class="nav-link " href="/services/">Login</a>
+        </li>
+      </ul>
+      
+    </div>
+  </div>
+</nav>
+            </div>
+          </div> -->
+            
+            <!--end menu-->
+            <!--Vertical menu start-->
+            <div class="row bg-mycolor1">
+                <div class="col-sm-12">
+                    <a class="btn" data-bs-toggle="offcanvas" href="#offcanvasExample" role="button" aria-controls="offcanvasExample">
+  <i class="fa-solid fa-bars" ></i>
+</a>
+
+
+<div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="offcanvasExampleLabel">Offcanvas</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body bg-mycolor1" id="verticalmenu">
+  <ul>
+    <li>
+        <a href="#"> <i class="fa-solid fa-house"></i> Home</a>
+       
+    </li>
+    <li>
+        <a href="#"> <i class="fa-solid fa-house"></i> Home</a>
+       
+    </li>
+    <li>
+        <a href="#"> <i class="fa-solid fa-house"></i> Home</a>
+       
+    </li>
+    <li>
+        <a href="#"> <i class="fa-solid fa-house"></i> Home</a>
+       
+    </li>
+    <li>
+        <a href="#"> <i class="fa-solid fa-house"></i> Home</a>
+       
+    </li>
+    <li>
+        <a href="#"> <i class="fa-solid fa-house"></i> Home</a>
+       
+    </li>
+  </ul>
+    <div class="dropdown mt-3">
+      <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+        Dropdown button
+      </button>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#">Action</a></li>
+        <li><a class="dropdown-item" href="#">Another action</a></li>
+        <li><a class="dropdown-item" href="#">Something else here</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+                </div>
+            </div>
+            <!--Vertical menu end-->
+<!--Dashboard start-->
+        <div class="row py-2">
+            <p class="fs-3 text-center">Welcome, <b class="text-mycolor1">Diksha Singh</b></p>
+            <div class="col-sm-10">
+                <div class="row py-3" >
+                    <!--Dashboard Card start-->
+                    <div class="col-sm-3 mb-2" id="dashboard">
+                        <a href="#">
+                        <div class="card mx-auto shadow-lg border border-0 w-75 rounded-4 dashboardcard">
+                            <div class="text-center dashdiv"> 
+                                <i class="fa-solid fa-user dashboardic" style="background: #F50057;"></i>
+                            </div>
+                            <h4 class="text-center mb-5">Profile</h4>
+                        </div>
+                        </a>
+                    </div>
+                    <!--Dashboard Card end-->
+                      <!--Dashboard Card start-->
+                    <div class="col-sm-3 mb-2" id="dashboard">
+                        <a href="#">
+                        <div class="card mx-auto shadow-lg border border-0 w-75 rounded-4 dashboardcard">
+                            <div class="text-center dashdiv"> 
+                                <i class="fa-solid fa-user dashboardic" style="background: #F50057;"></i>
+                            </div>
+                            <h4 class="text-center mb-5">Profile</h4>
+                        </div>
+                        </a>
+                    </div>
+                    <!--Dashboard Card end-->
+                      <!--Dashboard Card start-->
+                    <div class="col-sm-3 mb-2" id="dashboard">
+                        <a href="#">
+                        <div class="card mx-auto shadow-lg border border-0 w-75 rounded-4 dashboardcard">
+                            <div class="text-center dashdiv"> 
+                                <i class="fa-solid fa-user dashboardic" style="background: #F50057;"></i>
+                            </div>
+                            <h4 class="text-center mb-5">Profile</h4>
+                        </div>
+                        </a>
+                    </div>
+                    <!--Dashboard Card end-->
+                      <!--Dashboard Card start-->
+                    <div class="col-sm-3 mb-2" id="dashboard">
+                        <a href="#">
+                        <div class="card mx-auto shadow-lg border border-0 w-75 rounded-4 dashboardcard">
+                            <div class="text-center dashdiv"> 
+                                <i class="fa-solid fa-user dashboardic" style="background: #F50057;"></i>
+                            </div>
+                            <h4 class="text-center mb-5">Profile</h4>
+                        </div>
+                        </a>
+                    </div>
+                    <!--Dashboard Card end-->
+                </div>
+                <div class="row py-3"  id="dashboard">
+                    <!--Dashboard Card start-->
+                    <div class="col-sm-3 mb-2" id="dashboard">
+                        <a href="#">
+                        <div class="card mx-auto shadow-lg border border-0 w-75 rounded-4 dashboardcard">
+                            <div class="text-center dashdiv"> 
+                                <i class="fa-solid fa-user dashboardic" style="background: #F50057;"></i>
+                            </div>
+                            <h4 class="text-center mb-5">Profile</h4>
+                        </div>
+                        </a>
+                    </div>
+                    <!--Dashboard Card end-->
+                      <!--Dashboard Card start-->
+                    <div class="col-sm-3 mb-2" id="dashboard">
+                        <a href="#">
+                        <div class="card mx-auto shadow-lg border border-0 w-75 rounded-4 dashboardcard">
+                            <div class="text-center dashdiv"> 
+                                <i class="fa-solid fa-user dashboardic" style="background: #F50057;"></i>
+                            </div>
+                            <h4 class="text-center mb-5">Profile</h4>
+                        </div>
+                        </a>
+                    </div>
+                    <!--Dashboard Card end-->
+                      <!--Dashboard Card start-->
+                    <div class="col-sm-3 mb-2" id="dashboard">
+                        <a href="#">
+                        <div class="card mx-auto shadow-lg border border-0 w-75 rounded-4 dashboardcard">
+                            <div class="text-center dashdiv"> 
+                                <i class="fa-solid fa-user dashboardic" style="background: #F50057;"></i>
+                            </div>
+                            <h4 class="text-center mb-5">Profile</h4>
+                        </div>
+                        </a>
+                    </div>
+                    <!--Dashboard Card end-->
+                      <!--Dashboard Card start-->
+                    <div class="col-sm-3 mb-2" id="dashboard">
+                        <a href="#">
+                        <div class="card mx-auto shadow-lg border border-0 w-75 rounded-4 dashboardcard">
+                            <div class="text-center dashdiv"> 
+                                <i class="fa-solid fa-user dashboardic" style="background: #B2EBF2;"></i>
+                            </div>
+                            <h4 class="text-center mb-5">Profile</h4>
+                        </div>
+                        </a>
+                    </div>
+                    <!--Dashboard Card end-->
+                </div>
+            </div>
+        </div>
+<!--Dashboard end-->
+          {% block content %}
+          {% endblock %}
+            
+
+            <div class="row ufooter">
+              <div class="col-sm-10 mx-auto">
+                <div class="row p-4">
+                  <div class="col-sm-3 text-light ps-3">
+                    <h5>About Website</h5>
+                    <p style="font-size: 12px;">Lorem ipsum dolor sit amet consectetur adipisicing elit. 
+                      Reprehenderit eaque accusantium blanditiis saepe quia delectus 
+                      amet molestias veritatis quis perspiciatis. Magni qui repellendus 
+                      assumenda nulla quidem veniam nesciunt voluptatibus esse.</p>
+                  </div>
+                  <div class="col-sm-3 text-light ps-5">
+                    <p><i class="fa-solid fa-arrow-right"></i> Home</p>
+                    <p><i class="fa-solid fa-arrow-right"></i> About Us</p>
+                    <p><i class="fa-solid fa-arrow-right"></i> Our Team</p>
+                    <p><i class="fa-solid fa-arrow-right"></i> Contact Us</p>
+                    <p><i class="fa-solid fa-arrow-right"></i> Our Services</p>
+                  </div>
+
+                  <div class="col-sm-3 text-light ps-5">
+                    <p><i class="fa-solid fa-arrow-right"></i> Home</p>
+                    <p><i class="fa-solid fa-arrow-right"></i> About Us</p>
+                    <p><i class="fa-solid fa-arrow-right"></i> Our Team</p>
+                    <p><i class="fa-solid fa-arrow-right"></i> Contact Us</p>
+                    <p><i class="fa-solid fa-arrow-right"></i> Our Services</p>
+                  </div>
+                  <div class="col-sm-3 text-light">
+                    <h5>Get in touch </h5>
+                    <p><i class="fa-solid fa-location-dot"></i> Sec. 5 Vikash Nagar, Tedhi puliya, Ring road, Lucknow 226022 </p>
+                    <p><i class="fa-solid fa-phone"></i> +91-7007237585</p>
+                    <p><i class="fa-solid fa-phone"></i> +91-7007237585</p>
+                    <p>
+                            <i class="fa-brands fa-square-facebook ic"></i>
+                            <i class="fa-brands fa-square-twitter ic"></i>
+                            <i class="fa-brands fa-square-youtube ic"></i>
+                            <i class="fa-brands fa-linkedin ic"></i>
+                            <i class="fa-brands fa-instagram ic"></i>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+            <div class="row bfooter text-light text-center">
+              <span style="line-height: 50px;">Developed by Diksha Singh &copy; <a href="https://www.techpile.in" target="_blank"> Techpile Technology </a></span>
+            </div>
+        </div>
+       
+        
+        
+    </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+---------------------------------------------------------
+
+from django.shortcuts import render, redirect
+from django.http import HttpResponse
+from.models import *
+from django.db import connection
+from datetime import datetime
+from django.db.models import Q
+# Create your views here.
+def index (request) : 
+    search=request.POST.get("search")    
+    data=tblcategory.objects.all().order_by("-id")[0:40]
+    pdata=""
+    if search:
+        pdata=tblproduct.objects.all().filter(Q(title__icontains=search) | Q(weight__icontains=search) | Q(discounted_price__icontains=search))
+    else:
+        pdata=tblproduct.objects.all().order_by("-id")[0:24]
+    d={"cat":data,"products":pdata}   
+    return render(request,"index.html",d)
+def about(request) :
+    return render(request,"about.html")
+def team(request) :
+    return render(request,"team.html")
+def gallery(request) :
+    data=tblgallery.objects.all()
+    d={"gal":data}
+    return render(request,"gallery.html",d)
+def category(request) :
+    return render(request,"category.html")
+def services(request) :
+    return render(request,"services.html")
+def product(request):
+    search=request.POST.get("search")
+    cid=request.GET.get("x")
+    cdata=tblcategory.objects.all().order_by("-id")
+    pdata=""
+    if cid:
+       pdata=tblproduct.objects.all().filter(product_category=cid)
+    elif search:
+       pdata=tblproduct.objects.all().filter(Q(title__icontains=search) | Q(weight__icontains=search) | Q(discounted_price__icontains=search))
+    else:
+       pdata=tblproduct.objects.all().order_by("-id")
+    d={"categories":cdata,"products":pdata}
+    
+    return render(request,"product.html",d)
+def login(request):
+    if request.method=="POST":
+        email=request.POST.get("email") 
+        password=request.POST.get("passwd")
+        x=tblregister.objects.all().filter(email=email,password=password)
+        if x.count()==1:
+            request.session["name"]=str(x[0].name)
+            request.session["userpic"]=str(x[0].picture)
+            request.session["email"]=email
+            cartItems=tblcart.objects.all().filter(userid=email).count()
+            request.session["cartitems"]=cartItems            
+            return HttpResponse("<script>alert('You are Login Successfully..'); location.href='/index/'</script>")
+        else:
+            return HttpResponse("<script>alert('Your Email Id or Password is Incorrect..');location.href='/login/'</script>")
+    return render(request,"login.html")
+
+def details(request):
+    return render(request,"details.html")
+def profile(request):
+    email=request.session.get("email")
+    if request.method=="POST":
+        name=request.POST.get("uname")
+        mobile=request.POST.get("umob")
+        address=request.POST.get("uaddress")
+        pincode=request.POST.get("upin")
+        landmark=request.POST.get("umark")
+        password=request.POST.get("upass")
+        filename=request.FILES.get("upic")
+        user=tblregister.objects.get(email=email)
+        user.name=name     
+        user.mobile=mobile  
+        user.password=password 
+        user.pincode=pincode 
+        user.landmark=landmark 
+        user.address=address 
+        user.picture=filename
+        user.save()
+        request.session["name"]=str(name)
+        return HttpResponse("<script>alert('Your profile is update successfully..');location.href='/profile/'</script>")
+    data=tblregister.objects.all().filter(email=email)
+    d={"data":data}
+    return render(request,"profile.html",d)
+def register(request):
+    if request.method=="POST":
+        name=request.POST.get("uname")
+        email=request.POST.get("uemail")
+        mobile=request.POST.get("umob")
+        address=request.POST.get("uaddress")
+        pincode=request.POST.get("upin")
+        landmark=request.POST.get("umark")
+        password=request.POST.get("upass")
+        filename=request.FILES.get("upic")
+        x=tblregister.objects.all().filter(email=email).count()
+        if x==1:
+            return HttpResponse("<script>alert('you are already Registered..');location.href='/register/'</>")
+        else:
+           tblregister(name=name,email=email,mobile=mobile,address=address,pincode=pincode,landmark=landmark,password=password,picture=filename,regdate=datetime.now().date()).save()
+           return HttpResponse("<script>alert('your data registered Successfully..');location.href='/index/'</script>")
+    
+    
+    return render(request,"register.html")
+def cart(request):
+    cartid=request.GET.get("cid")
+    userid=request.session.get("email")
+    d={}
+    if userid:
+     if cartid:
+       tblcart.objects.all().filter(userid=userid,id=cartid).delete()
+       a=tblcart.objects.all().filter(userid=userid).count()
+       request.session["cartitems"]=a
+       return HttpResponse("<script>alert('Your Item is Deleted from cart..');location.href='/cart/'</script>")
+    cdata=tblcart.objects.all().filter(userid=userid).order_by("-id")
+    d={"cartdata":cdata}
+    if request.method=="POST":
+       qt=int(request.POST.get("qt"))
+       pname=request.POST.get("pname")
+       pid=request.POST.get("pid")
+       pinfo=request.POST.get("pinfo")
+       pprice=request.POST.get("pprice")
+       pweight=request.POST.get("pweight")
+       dprice=float(request.POST.get("dprice"))
+       ppicture=request.POST.get("ppicture")
+       totalprice=qt*dprice
+       if qt==0:
+        return HttpResponse("<script>alert('Please Increase Cart Items..');location.href='/product/'</>")
+       else:
+         tblcart(userid=userid,pid=pid,product_name=pname,product_picture=ppicture,product_info=pinfo,product_price=pprice,discounted_price=dprice,total_price=totalprice,product_weight=pweight,product_quantity=qt,added_date=datetime.now().date()).save()
+         cartItems=tblcart.objects.all().filter(userid=userid).count()
+         request.session["cartitems"]=cartItems
+         return HttpResponse("<script> alert('Your item is added in cart..');location.href='/product/'</script>")
+    return render(request,"cart.html",d)
+def orders(request):
+    userid=request.session.get("email")
+    if userid:
+       cursor=connection.cursor()
+       cursor.execute("insert into user_tblorder(userid,pid,product_name,product_picture,product_info,product_price,discounted_price,total_price,product_weight,product_quantity,added_date,status) select '"+str(userid)+"',pid,product_name,product_picture,product_info,product_price,discounted_price,total_price,product_weight,product_quantity, '"+str(datetime.now().date())+"' ,'Pending' from  user_tblcart where userid='"+str(userid)+"' ")
+       tblcart.objects.all().filter(userid=userid).delete()
+       a=tblcart.objects.all().filter(userid=userid).count()
+       request.session["cartitems"]=a
+       return HttpResponse("<script>alert(' Your order has been placed successfully..');location.href='/myorders/'</script>")
+    return render(request,"orders.html")
+def contact(request):
+    if request.method=="POST":
+        Name=request.POST.get("name")
+        Mobile=request.POST.get("mob")
+        Email=request.POST.get("email")
+        Message=request.POST.get("msg")
+        #d={"a":Name,"b":Mobile,"c":Email,}
+        tblcontact(name=Name,mobile=Mobile,email=Email,message=Message).save()
+        return HttpResponse("<script>alert('Data Saved Successfully');location.href='/index/'</>")
+
+    return render(request,"contact.html")
+
+def dashboard (request ) :
+    return render  (request,"dashboard.html")
+def logout (request) :
+    user=request.session.get("email")
+    if user :
+        del request.session.pop["email",None]
+        del request.session.pop["name",None]
+        del request.session.pop["userpic",None]
+        del request.session.pop["cartitems",None]
+        return redirect("/login/")
+        
+    return render (request,"logout.html")
+
+def myorders(request):
+  userid=request.session.get("email")
+  oid=request.GET.get("oid")
+  if userid:
+    pdata=tblorder.objects.all().filter(userid=userid,status="Pending").order_by("-id")
+    sdata=tblorder.objects.all().filter(userid=userid,status="Success").order_by("-id")
+    ddata=tblorder.objects.all().filter(userid=userid,status="Delivered").order_by("-id")
+    if oid:
+      tblorder.objects.all().filter(userid=userid,id=oid).delete()
+      return HttpResponse("<script>alert('Your Order is Canceled Successfully');location.href='/myorders/'</script>")
+    d={"pending":pdata,"success":sdata,"delivered":ddata}
+  return render(request,"myorders.html",d)

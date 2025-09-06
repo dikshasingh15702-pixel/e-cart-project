@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="row py-2">
+     <p class="fs-3 text-center">Contact <b class="text-mycolor1 ">Us <i class="fa-solid fa-phone"></i> </b></p>
+    <div class="col-sm-8 mx-auto">
+        <div class="row py-3">
+            <div class="col-sm-6 contact p-5">
+                <form autocomplete="off" method="post">
+                {% csrf_token %}
+                Name<br/>
+                <input name="name" class="form-control mb-1
+                 bg-body-teritary rounded-0" type="text" required placeholder="Name"/>
+                Email<br/>
+                <input name="email" class="form-control mb-1
+                 bg-body-teritary rounded-0" type="email" required placeholder="Email"/>
+                Mobile<br/>
+                <input name="subject" class="form-control mb-1
+                 bg-body-teritary rounded-0" type="text" required placeholder="mob."/>
+                Message<br/>
+                <textarea name="msg" style="min-height:90px;" placeholder="Message" class="form-control shadow-lg mb-1
+                 bg-body-teritary rounded-0"></textarea>
+                <input type="submit" value="Save" class="form-control 
+                   text-light bg-mycolor1 btn1"/>
+            </form>
+            </div>
+            <div class="col-sm-6 bgcontact p-5">
+                <p class="fs-5">Contact <b class="text-mycolor2">Address : </b></p>
+                <p><i class="fa-solid fa-location-dot"></i> Vill-Kaithi Kala, Pin code-221712, UP</p>
+                <p><i class="fa-solid fa-phone"></i>+91-9335883739</p>
+                
+                <p>
+                     <i class="fa-brands fa-facebook ic"></i>
+                        <i class="fa-brands fa-twitter ic"></i>
+                        <i class="fa-brands fa-youtube ic"></i>
+                        <i class="fa-brands fa-linkedin ic"></i>
+                        <i class="fa-brands fa-instagram ic"></i>
+                </p>
+            </div>
+        
+</div>
+</div>
+</div>
+
+{% endblock%}
